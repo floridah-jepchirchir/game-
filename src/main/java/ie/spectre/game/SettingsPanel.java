@@ -10,23 +10,23 @@ public class SettingsPanel extends JPanel {
     public SettingsPanel(GameFrame frame) {
         this.frame = frame;
         setLayout(null);
-        setBackground(new Color(30, 30, 30));
-
+        setBackground(UiTheme.BG_DARK);
         // =========================
-        // Title Section
+        // Title Section!
         // =========================
         JLabel titleLabel = new JLabel("SETTINGS", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Serif", Font.BOLD, 40));
-        titleLabel.setForeground(Color.WHITE);
-        titleLabel.setBounds(483, 40, 400, 50);
+       titleLabel.setFont(UiTheme.TITLE_FONT.deriveFont(40f));
+        titleLabel.setForeground(UiTheme.TEXT_LIGHT);
+        
         add(titleLabel);
 
         // =========================
         // Volume Section
         // =========================
         JLabel volumeLabel = new JLabel("Volume:");
-        volumeLabel.setForeground(Color.WHITE);
-        volumeLabel.setFont(new Font("Arial", Font.BOLD, 22));
+        volumeLabel.setForeground(UiTheme.TEXT_LIGHT);
+volumeLabel.setFont(UiTheme.BUTTON_FONT.deriveFont(22f)); 
         volumeLabel.setBounds(280, 140, 150, 30);
         add(volumeLabel);
 
@@ -56,8 +56,8 @@ public class SettingsPanel extends JPanel {
         add(hardButton);
 
         difficultyInfoLabel = new JLabel("Easy: 1 Friendly AI Bot, 1 Ghost Enemy");
-        difficultyInfoLabel.setForeground(Color.WHITE);
-        difficultyInfoLabel.setFont(new Font("Arial", Font.PLAIN, 18));
+       difficultyInfoLabel.setForeground(UiTheme.TEXT_LIGHT);
+      difficultyInfoLabel.setFont(UiTheme.SUBTITLE_FONT);
         difficultyInfoLabel.setBounds(430, 300, 550, 30);
         add(difficultyInfoLabel);
 
@@ -132,9 +132,10 @@ public class SettingsPanel extends JPanel {
         // =========================
         // Screen Size Section
         // =========================
-        JLabel screenSizeLabel = new JLabel("Screen Size: 1366 x 768");
-        screenSizeLabel.setForeground(Color.WHITE);
-        screenSizeLabel.setFont(new Font("Arial", Font.BOLD, 20));
+        JLabel screenSizeLabel = new JLabel(
+    "Screen Size: " + UiTheme.SCREEN_WIDTH + " x " + UiTheme.SCREEN_HEIGHT);
+     screenSizeLabel.setForeground(UiTheme.TEXT_LIGHT);
+     screenSizeLabel.setFont(UiTheme.BUTTON_FONT);
         screenSizeLabel.setBounds(430, 580, 300, 30);
         add(screenSizeLabel);
 
@@ -156,10 +157,8 @@ public class SettingsPanel extends JPanel {
      */
     private JButton createCardButton(String text, int x, int y) {
         JButton button = new JButton(text);
-        button.setBounds(x, y, 140, 60);
-        button.setFont(new Font("Arial", Font.BOLD, 18));
-        button.setFocusPainted(false);
-        button.setBackground(Color.WHITE);
+        button.setFont(UiTheme.BUTTON_FONT.deriveFont(18f));
+// Keep white/black card style for now — different from main menu buttons
         button.setForeground(Color.BLACK);
         button.setOpaque(true);
         button.setBorderPainted(false);
@@ -175,8 +174,7 @@ public class SettingsPanel extends JPanel {
      */
     private void highlightSelectedDifficulty(JButton selectedButton, JButton otherButtonOne, JButton otherButtonTwo) {
         selectedButton.setBackground(new Color(120, 200, 120)); // Green highlight for selected
-        selectedButton.setForeground(Color.BLACK);
-
+        selectedButton.setBackground(UiTheme.ACCENT_GREEN);
         otherButtonOne.setBackground(Color.WHITE);
         otherButtonOne.setForeground(Color.BLACK);
 
