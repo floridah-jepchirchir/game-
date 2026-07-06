@@ -28,16 +28,7 @@ public class MainMenuPanel extends JPanel {
     private Timer titleAnimationTimer;
     private float titleScale = 1.0f;
     private boolean titleExpanding = true;
-
-    // Screen dimensions
-    private static final int SCREEN_WIDTH = 1366;
-    private static final int SCREEN_HEIGHT = 768;
-
-    // Colors
-    private Color ghostlyWhite = new Color(230, 230, 250, 200);
-    private Color eerieGreen = new Color(100, 255, 150);
-
-      
+  
       
 public MainMenuPanel(GameFrame frame) {
     this.frame = frame;
@@ -70,8 +61,8 @@ private void startMenuMusic() {
 
 private void initTitle() {
     JLabel titleLabel = new JLabel("SPECTRE", SwingConstants.CENTER);
-    titleLabel.setFont(new Font("Serif", Font.BOLD, 72));
-    titleLabel.setForeground(eerieGreen);
+    titleLabel.setFont(UiTheme.MENU_TITLE_FONT);
+    titleLabel.setForeground(UiTheme.ACCENT_GREEN);
     titleLabel.setBounds(433, 80, 500, 80);
     add(titleLabel);
     startTitleAnimation(titleLabel);
@@ -119,7 +110,7 @@ private void initButtons() {
                         titleExpanding = true;
                     }
                 }
-                titleLabel.setFont(titleLabel.getFont().deriveFont(72 * titleScale));
+               titleLabel.setFont(UiTheme.MENU_TITLE_FONT.deriveFont(UiTheme.MENU_TITLE_FONT.getSize() * titleScale));
             }
         });
         titleAnimationTimer.start();
@@ -205,7 +196,7 @@ private void initButtons() {
         button.setBackground(new Color(0, 0, 0, 180));
         button.setForeground(Color.WHITE);
         button.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(eerieGreen, 2),
+               BorderFactory.createLineBorder(UiTheme.ACCENT_GREEN, 2),
                 BorderFactory.createEmptyBorder(10, 20, 10, 20)
         ));
         button.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -216,7 +207,7 @@ private void initButtons() {
             public void mouseEntered(MouseEvent e) {
                 // Glowing effect - change color and add thicker border
                 button.setBackground(new Color(100, 80, 120, 200));
-                button.setForeground(eerieGreen);
+               button.setForeground(UiTheme.ACCENT_GREEN);
                 button.setBorder(BorderFactory.createCompoundBorder(
                         BorderFactory.createLineBorder(Color.WHITE, 3),
                         BorderFactory.createEmptyBorder(8, 18, 8, 18)
@@ -231,7 +222,7 @@ private void initButtons() {
                 button.setBackground(new Color(0, 0, 0, 180));
                 button.setForeground(Color.WHITE);
                 button.setBorder(BorderFactory.createCompoundBorder(
-                        BorderFactory.createLineBorder(eerieGreen, 2),
+                       BorderFactory.createLineBorder(UiTheme.ACCENT_GREEN, 2),
                         BorderFactory.createEmptyBorder(10, 20, 10, 20)
                 ));
                 button.setFont(new Font("Arial", Font.BOLD, 20));
