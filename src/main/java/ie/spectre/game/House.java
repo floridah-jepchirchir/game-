@@ -210,18 +210,15 @@ public class House extends JPanel{
         obstacles.add(new Obstacle(728, 123, 60, 49));
         
   
-        GhostNPC g = new GhostNPC(
-    (int)(Math.random() * 700),
-    (int)(Math.random() * 500)
-);
-g.loadImages();
-g.speed = GameSettings.ghostSpeed;
-ghosts.add(g);
-
-        	    g.speed = GameSettings.ghostSpeed; // 🔴 APPLY SPEED
-
-        	    ghosts.add(g);
-        }
+        for (int i = 0; i < GameSettings.ghostEnemies; i++) {
+    GhostNPC g = new GhostNPC(
+        (int)(Math.random() * 700),
+        (int)(Math.random() * 500)
+    );
+    g.loadImages();
+    g.speed = GameSettings.ghostSpeed;
+    ghosts.add(g);
+}
         //Game looping
         //Run code continuously
         new Thread(() -> {
@@ -358,24 +355,19 @@ ghosts.add(g);
 
     }
     
-    public void resetGhosts() { // Method to update difficulty
+    public void resetGhosts() {
+    ghosts.clear();
 
-        ghosts.clear();
-GhostNPC g = new GhostNPC(
-    (int)(Math.random() * 700),
-    (int)(Math.random() * 500)
-);
-g.loadImages();
-g.speed = GameSettings.ghostSpeed;
-ghosts.add(g);
-                (int)(Math.random() * 500)
-            );
-
-            g.speed = GameSettings.ghostSpeed;
-
-            ghosts.add(g);
-        }
+    for (int i = 0; i < GameSettings.ghostEnemies; i++) {
+        GhostNPC g = new GhostNPC(
+            (int)(Math.random() * 700),
+            (int)(Math.random() * 500)
+        );
+        g.loadImages();
+        g.speed = GameSettings.ghostSpeed;
+        ghosts.add(g);
     }
+}
 
     private void loadSelectedCharacterSprites() {
         upFrames[0] = loadCharacterFrames(GameSettings.getUpFramePaths(GameSettings.player1Character));

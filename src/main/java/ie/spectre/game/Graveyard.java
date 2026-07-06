@@ -163,11 +163,11 @@ public class Graveyard extends JPanel{
         obstacles.add(new Obstacle(710, 147, 32, 30));
 
         for (int i = 0; i < GameSettings.ghostEnemies; i++) { // Create ghosts based on difficulty
-        	GhostNPC g = new GhostNPC(x,y);
+        	GhostNPC g = new GhostNPC(
         	        (int)(Math.random() * 700),
         	        (int)(Math.random() * 500)
         	    );
-
+            g.loadImages();
         	    g.speed = GameSettings.ghostSpeed; // APPLY SPEED
 
         	    ghosts.add(g);
@@ -339,10 +339,11 @@ public class Graveyard extends JPanel{
         ghosts.clear();
 
         for (int i = 0; i < GameSettings.ghostEnemies; i++) {
-            GhostNPC g = new GhostNPC(x,y);
+            GhostNPC g = new GhostNPC(
                 (int)(Math.random() * 700), 
                 (int)(Math.random() * 500)
             );
+            g.loadImages();
             g.speed = GameSettings.ghostSpeed;
             ghosts.add(g);
         }

@@ -253,18 +253,16 @@ public class AbandonedHosp extends JPanel{
         obstacles.add(new Obstacle(484, 554, 6, 6));
         obstacles.add(new Obstacle(493, 560, 4, 28));
         obstacles.add(new Obstacle(499, 583, 19, 13));
-        
-        GhostNPC g = new GhostNPC(
-    (int)(Math.random() * 700),
-    (int)(Math.random() * 500)
-);
-g.loadImages();
-g.speed = GameSettings.ghostSpeed;
-ghosts.add(g);
-        	        
-        	
 
-        	    
+        
+               for (int i = 0; i < GameSettings.ghostEnemies; i++) {
+            GhostNPC g = new GhostNPC(
+                (int)(Math.random() * 700),
+                (int)(Math.random() * 500)
+            );
+            g.loadImages();
+            g.speed = GameSettings.ghostSpeed;
+            ghosts.add(g);
         }
         
         //Game looping
@@ -413,6 +411,7 @@ ghosts.add(g);
                 (int)(Math.random() * 700),
                 (int)(Math.random() * 500)
             );
+            g.loadImages();
 
             g.speed = GameSettings.ghostSpeed;
 
