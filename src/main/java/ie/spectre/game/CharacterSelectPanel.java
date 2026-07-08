@@ -17,23 +17,22 @@ public class CharacterSelectPanel extends JPanel {
     public CharacterSelectPanel(GameFrame frame) {
         this.frame = frame;
         setLayout(null);
-        setBackground(new Color(35, 20, 45));
-
+       setBackground(UiTheme.BG_DARK);
         JLabel titleLabel = new JLabel("SELECT CHARACTERS", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("Serif", Font.BOLD, 36));
-        titleLabel.setForeground(Color.WHITE);
+       titleLabel.setFont(UiTheme.TITLE_FONT.deriveFont(36f));
+        titleLabel.setForeground(UiTheme.TEXT_LIGHT);
         titleLabel.setBounds(383, 40, 600, 50);
         add(titleLabel);
 
         playerOneSelectionLabel = new JLabel(GameSettings.getPlayerSelectionText(1));
-        playerOneSelectionLabel.setForeground(Color.WHITE);
-        playerOneSelectionLabel.setFont(new Font("Arial", Font.BOLD, 22));
+        playerOneSelectionLabel.setForeground(UiTheme.TEXT_LIGHT);
+       playerOneSelectionLabel.setFont(UiTheme.BUTTON_FONT.deriveFont(22f));
         playerOneSelectionLabel.setBounds(180, 120, 250, 30);
         add(playerOneSelectionLabel);
 
         playerTwoSelectionLabel = new JLabel(GameSettings.getPlayerSelectionText(2));
-        playerTwoSelectionLabel.setForeground(Color.WHITE);
-        playerTwoSelectionLabel.setFont(new Font("Arial", Font.BOLD, 22));
+        playerTwoSelectionLabel.setForeground(UiTheme.TEXT_LIGHT);
+         playerTwoSelectionLabel.setFont(UiTheme.BUTTON_FONT.deriveFont(22f));
         playerTwoSelectionLabel.setBounds(930, 120, 250, 30);
         add(playerTwoSelectionLabel);
 
@@ -42,7 +41,7 @@ public class CharacterSelectPanel extends JPanel {
 
         JButton backButton = new JButton("Back");
         backButton.setBounds(590, 620, 180, 50);
-        backButton.setFont(new Font("Arial", Font.BOLD, 18));
+        backButton.setFont(UiTheme.BUTTON_FONT.deriveFont(18f));
         backButton.addActionListener(e -> frame.showPanel("menu"));
         add(backButton);
     }
@@ -52,7 +51,7 @@ public class CharacterSelectPanel extends JPanel {
     private void addCharacterButton(String characterName, int x, int y) {
         JButton characterButton = new JButton(characterName);
         characterButton.setBounds(x, y, 150, 150);
-        characterButton.setFont(new Font("Arial", Font.BOLD, 20));
+        characterButton.setFont(UiTheme.BUTTON_FONT);
         characterButton.setFocusPainted(false);
 
         characterButton.addActionListener(e -> {
