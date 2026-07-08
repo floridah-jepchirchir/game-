@@ -19,21 +19,21 @@ public class LevelSelectPanel extends JPanel {
     public LevelSelectPanel(GameFrame frame) {
         this.frame = frame;
         setLayout(null);
-        setBackground(new Color(15, 15, 35));
+        setBackground(UiTheme.BG_DARK);
 
         // =========================
         // TITLE SECTION
         // =========================
         JLabel titleLabel = new JLabel("SELECT LEVEL", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("Serif", Font.BOLD, 48));
-        titleLabel.setForeground(new Color(100, 255, 150));
+        titleLabel.setFont(UiTheme.TITLE_FONT);
+        titleLabel.setForeground(UiTheme.ACCENT_GREEN);
         titleLabel.setBounds(383, 40, 600, 70);
         add(titleLabel);
 
         // Subtitle under title
         JLabel subtitleLabel = new JLabel("Choose your difficulty to begin the nightmare", SwingConstants.CENTER);
-        subtitleLabel.setFont(new Font("Arial", Font.ITALIC, 18));
-        subtitleLabel.setForeground(new Color(190, 190, 210));
+        subtitleLabel.setFont(UiTheme.SUBTITLE_FONT);
+         subtitleLabel.setForeground(UiTheme.TEXT_LIGHT);
         subtitleLabel.setBounds(383, 110, 600, 30);
         add(subtitleLabel);
 
@@ -91,7 +91,7 @@ public class LevelSelectPanel extends JPanel {
         // Main card panel
         JPanel card = new JPanel(null);
         card.setBounds(x, y, 1066, 120);
-        card.setBackground(new Color(30, 30, 50, 220));
+        card.setBackground(UiTheme.PANEL_OVERLAY);
         card.setBorder(BorderFactory.createLineBorder(accentColor, 2));
 
         // Level name and title label
@@ -104,8 +104,8 @@ public class LevelSelectPanel extends JPanel {
         // Description text area
         JTextArea descArea = new JTextArea(description);
         descArea.setFont(new Font("Arial", Font.PLAIN, 13));
-        descArea.setForeground(Color.WHITE);
-        descArea.setBackground(new Color(30, 30, 50, 220));
+       descArea.setForeground(UiTheme.TEXT_LIGHT);
+       descArea.setBackground(UiTheme.PANEL_OVERLAY); 
         descArea.setEditable(false);
         descArea.setBounds(20, 45, 400, 65);
         card.add(descArea);
@@ -142,7 +142,7 @@ public class LevelSelectPanel extends JPanel {
         // =========================
         JButton playButton = new JButton("PLAY NOW");
         playButton.setBounds(880, 35, 130, 50);
-        playButton.setFont(new Font("Arial", Font.BOLD, 18));
+        playButton.setFont(UiTheme.BUTTON_FONT.deriveFont(18f));
         playButton.setBackground(accentColor);
         playButton.setForeground(Color.BLACK);
         playButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
@@ -152,12 +152,12 @@ public class LevelSelectPanel extends JPanel {
             public void mouseEntered(MouseEvent e) {
                 playButton.setBackground(Color.WHITE);
                 playButton.setForeground(Color.BLACK);
-                playButton.setFont(new Font("Arial", Font.BOLD, 20));
+               playButton.setFont(UiTheme.BUTTON_FONT);
             }
             public void mouseExited(MouseEvent e) {
                 playButton.setBackground(accentColor);
                 playButton.setForeground(Color.BLACK);
-                playButton.setFont(new Font("Arial", Font.BOLD, 18));
+                playButton.setFont(UiTheme.BUTTON_FONT.deriveFont(18f));
             }
         });
 
@@ -183,23 +183,23 @@ public class LevelSelectPanel extends JPanel {
     private JButton createBackButton() {
         JButton backButton = new JButton("BACK TO MENU");
         backButton.setBounds(530, 550, 300, 50);
-        backButton.setFont(new Font("Arial", Font.BOLD, 18));
-        backButton.setBackground(new Color(40, 40, 60));
-        backButton.setForeground(Color.WHITE);
-        backButton.setBorder(BorderFactory.createLineBorder(new Color(100, 255, 150), 2));
+        backButton.setFont(UiTheme.BUTTON_FONT.deriveFont(18f));
+      backButton.setBackground(new Color(40, 40, 60));
+      backButton.setForeground(UiTheme.TEXT_LIGHT);
+         backButton.setBorder(BorderFactory.createLineBorder(UiTheme.ACCENT_GREEN, 2));
         backButton.setCursor(new Cursor(Cursor.HAND_CURSOR));
 
         // Hover effect for back button
         backButton.addMouseListener(new MouseAdapter() {
             public void mouseEntered(MouseEvent e) {
-                backButton.setBackground(new Color(100, 255, 150));
-                backButton.setForeground(Color.BLACK);
-                backButton.setFont(new Font("Arial", Font.BOLD, 20));
+             backButton.setBackground(UiTheme.ACCENT_GREEN);
+             backButton.setForeground(Color.BLACK);
+           backButton.setFont(UiTheme.BUTTON_FONT);   
             }
             public void mouseExited(MouseEvent e) {
                 backButton.setBackground(new Color(40, 40, 60));
-                backButton.setForeground(Color.WHITE);
-                backButton.setFont(new Font("Arial", Font.BOLD, 18));
+                backButton.setForeground(UiTheme.TEXT_LIGHT);
+              backButton.setFont(UiTheme.BUTTON_FONT.deriveFont(18f));
             }
         });
 
