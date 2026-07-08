@@ -12,11 +12,10 @@ public class HelpPanel extends JPanel  {
     public HelpPanel(GameFrame frame) {
         this.frame = frame;
         setLayout(null);
-        setBackground(new Color(25, 25, 45));
-
+        setBackground(UiTheme.BG_DARK);
         JLabel titleLabel = new JLabel("HOW TO PLAY", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("Serif", Font.BOLD, 40));
-        titleLabel.setForeground(Color.WHITE);
+        titleLabel.setFont(UiTheme.TITLE_FONT.deriveFont(40f));
+        titleLabel.setForeground(UiTheme.TEXT_LIGHT);
         titleLabel.setBounds(433, 50, 500, 50);
         add(titleLabel);
 
@@ -24,7 +23,7 @@ public class HelpPanel extends JPanel  {
         helpTextArea.setEditable(false);
         helpTextArea.setLineWrap(true);
         helpTextArea.setWrapStyleWord(true);
-        helpTextArea.setFont(new Font("Arial", Font.PLAIN, 20));
+        helpTextArea.setFont(UiTheme.BUTTON_FONT);
         helpTextArea.setText(
                 "Two players can play at the same time using one keyboard.\n\n" +
                         "Player 1 uses W, A, S, D and F.\n" +
@@ -41,7 +40,7 @@ public class HelpPanel extends JPanel  {
 
         JButton backButton = new JButton("Back");
         backButton.setBounds(590, 560, 180, 50);
-        backButton.setFont(new Font("Arial", Font.BOLD, 18));
+        backButton.setFont(UiTheme.BUTTON_FONT.deriveFont(18f));
         backButton.addActionListener(e -> frame.showPanel("menu"));
         add(backButton);
     }
