@@ -15,11 +15,10 @@ public class SettingsPanel extends JPanel {
         // Title Section!
         // =========================
         JLabel titleLabel = new JLabel("SETTINGS", SwingConstants.CENTER);
-        titleLabel.setFont(new Font("Serif", Font.BOLD, 40));
-       titleLabel.setFont(UiTheme.TITLE_FONT.deriveFont(40f));
-        titleLabel.setForeground(UiTheme.TEXT_LIGHT);
-        
-        add(titleLabel);
+    titleLabel.setFont(UiTheme.TITLE_FONT.deriveFont(40f));
+    titleLabel.setForeground(UiTheme.TEXT_LIGHT);
+     titleLabel.setBounds(483, 40, 400, 50);
+     add(titleLabel);
 
         // =========================
         // Volume Section
@@ -42,8 +41,8 @@ volumeLabel.setFont(UiTheme.BUTTON_FONT.deriveFont(22f));
         // Difficulty Section
         // =========================
         JLabel difficultyLabel = new JLabel("Difficulty:");
-        difficultyLabel.setForeground(Color.WHITE);
-        difficultyLabel.setFont(new Font("Arial", Font.BOLD, 22));
+        difficultyLabel.setForeground(UiTheme.TEXT_LIGHT);
+         difficultyLabel.setFont(UiTheme.BUTTON_FONT.deriveFont(22f));    
         difficultyLabel.setBounds(280, 230, 150, 30);
         add(difficultyLabel);
 
@@ -110,8 +109,8 @@ volumeLabel.setFont(UiTheme.BUTTON_FONT.deriveFont(22f));
         // Controls Section
         // =========================
         JLabel controlsLabel = new JLabel("Controls:");
-        controlsLabel.setForeground(Color.WHITE);
-        controlsLabel.setFont(new Font("Arial", Font.BOLD, 22));
+        controlsLabel.setForeground(UiTheme.TEXT_LIGHT);
+       controlsLabel.setFont(UiTheme.BUTTON_FONT.deriveFont(22f));
         controlsLabel.setBounds(280, 370, 150, 30);
         add(controlsLabel);
 
@@ -156,24 +155,25 @@ volumeLabel.setFont(UiTheme.BUTTON_FONT.deriveFont(22f));
      * @return A styled JButton
      */
     private JButton createCardButton(String text, int x, int y) {
-        JButton button = new JButton(text);
-        button.setFont(UiTheme.BUTTON_FONT.deriveFont(18f));
-// Keep white/black card style for now — different from main menu buttons
-        button.setForeground(Color.BLACK);
-        button.setOpaque(true);
-        button.setBorderPainted(false);
-        return button;
-    }
+    JButton button = new JButton(text);
+    button.setBounds(x, y, 140, 60);
+    button.setFont(UiTheme.BUTTON_FONT.deriveFont(18f));
+    button.setFocusPainted(false);
+    button.setBackground(Color.WHITE);
+    button.setForeground(Color.BLACK);
+    button.setOpaque(true);
+    button.setBorderPainted(false);
+    return button;
+}
 
     /**
      * Highlights the selected difficulty button and resets the others.
      *
      * @param selectedButton The button that was selected
-     * @param otherButtonOne First other button to reset
+     * @param otherButtonOne First other button to reset§   §
      * @param otherButtonTwo Second other button to reset
      */
     private void highlightSelectedDifficulty(JButton selectedButton, JButton otherButtonOne, JButton otherButtonTwo) {
-        selectedButton.setBackground(new Color(120, 200, 120)); // Green highlight for selected
         selectedButton.setBackground(UiTheme.ACCENT_GREEN);
         otherButtonOne.setBackground(Color.WHITE);
         otherButtonOne.setForeground(Color.BLACK);
