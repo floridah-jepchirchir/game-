@@ -3,14 +3,14 @@ public class GameSettings {
 
     public static final String MALE_CHARACTER = "Male";
     public static final String FEMALE_CHARACTER = "Female";
-    public static final String[] AVAILABLE_CHARACTERS = {MALE_CHARACTER, FEMALE_CHARACTER};
+    public static final String AVAILABLE_CHARACTER  = "male_character";;
 
     // ============================================
     // DIFFICULTY SETTINGS
     // ============================================
-    // Possible values: "Easy", "Medium", "Hard"
+    // Possible values: "EASY", "MEDIUM", "HARD"
     // This determines which background image is shown and AI bot difficulty
-    public static String difficulty = "Easy";
+    public static String difficulty = Gamesettings.EASY;
 
     // ============================================
     // SOUND SETTINGS

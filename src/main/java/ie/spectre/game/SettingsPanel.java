@@ -67,7 +67,7 @@ volumeLabel.setFont(UiTheme.BUTTON_FONT.deriveFont(22f));
         // Easy Button Action
         // =========================
         easyButton.addActionListener(e -> {
-            GameSettings.difficulty = "Easy";
+            GameSettings.difficulty = "EASY";
             GameSettings.friendlyBots = 1;
             GameSettings.ghostEnemies = 1;
             difficultyInfoLabel.setText("Easy: 1 Friendly AI Bot, 1 Ghost Enemy");
@@ -81,7 +81,7 @@ volumeLabel.setFont(UiTheme.BUTTON_FONT.deriveFont(22f));
         // Medium Button Action
         // =========================
         mediumButton.addActionListener(e -> {
-            GameSettings.difficulty = "Medium";
+            GameSettings.difficulty = "MEDIUM";
             GameSettings.friendlyBots = 2;
             GameSettings.ghostEnemies = 3;
             difficultyInfoLabel.setText("Medium: 2 Friendly AI Bots, 3 Ghost Enemies");
@@ -95,7 +95,7 @@ volumeLabel.setFont(UiTheme.BUTTON_FONT.deriveFont(22f));
         // Hard Button Action
         // =========================
         hardButton.addActionListener(e -> {
-            GameSettings.difficulty = "Hard";
+            GameSettings.difficulty = "HARD";
             GameSettings.friendlyBots = 2;
             GameSettings.ghostEnemies = 5;
             difficultyInfoLabel.setText("Hard: 2 Friendly AI Bots, 5 Ghost Enemies");

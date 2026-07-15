@@ -127,16 +127,16 @@ private void initButtons() {
         String imagePath;
 
         // Select image based on difficulty from GameSettings
-        // GameSettings.difficulty is set in SettingsPanel as: "Easy", "Medium", or "Hard"
+        // GameSettings.difficulty "EASY", "MEDIUM", and "HARD"
         String difficulty = GameSettings.difficulty;
 
         // Switch from GIF to static background when difficulty is selected
         useGifBackground = false;
 
-        if (difficulty.equals("Medium")) {
+        if (difficulty.equals(Gamesettings.MEDIUM)) {
             // Medium difficulty - Hospital background
             imagePath = "/menu_images/hospital.png";
-        } else if (difficulty.equals("Hard")) {
+        } else if (difficulty.equals(Gamesettings.HARD)) {
             // Hard difficulty - Graveyard background
             imagePath = "/menu_images/graveyard.png";
         } else {
