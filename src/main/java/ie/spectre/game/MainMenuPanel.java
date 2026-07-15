@@ -189,11 +189,12 @@ private void initButtons() {
     private JButton createButton(String text, int x, int y) {
         JButton button = new JButton(text);
         button.setBounds(x, y, 250, 50);
-        button.setFont(new Font("Arial", Font.BOLD, 20));
+        button.setFont(UiTheme.BUTTON_FONT);
         button.setFocusPainted(false);
 
         // Enhanced button styling
-        button.setBackground(new Color(0, 0, 0, 180));
+        
+          button.setBackground(UiTheme.BUTTON_BG);   
         button.setForeground(Color.WHITE);
         button.setBorder(BorderFactory.createCompoundBorder(
                BorderFactory.createLineBorder(UiTheme.ACCENT_GREEN, 2),
@@ -219,13 +220,13 @@ private void initButtons() {
             @Override
             public void mouseExited(MouseEvent e) {
                 // Return to normal state
-                button.setBackground(new Color(0, 0, 0, 180));
+                button.setBackground(UiTheme.BUTTON_BG);
                 button.setForeground(Color.WHITE);
                 button.setBorder(BorderFactory.createCompoundBorder(
                        BorderFactory.createLineBorder(UiTheme.ACCENT_GREEN, 2),
                         BorderFactory.createEmptyBorder(10, 20, 10, 20)
                 ));
-                button.setFont(new Font("Arial", Font.BOLD, 20));
+               button.setFont(UiTheme.BUTTON_FONT);
             }
         });
 
@@ -255,7 +256,7 @@ private void initButtons() {
         } else {
             // Fallback gradient if no image is available
             GradientPaint background = new GradientPaint(
-                    0, 0, new Color(15, 15, 35),      // Dark blue-black at top
+                   0, 0, UiTheme.BG_DARK,    // Dark blue-black at top
                     0, getHeight(), new Color(50, 50, 80)  // Lighter purple at bottom
             );
             g2.setPaint(background);
