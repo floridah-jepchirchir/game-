@@ -1,6 +1,9 @@
 package ie.spectre.game;
 import javax.swing.*;
 import java.awt.*;
+import ie.spectre.game.location.AbandonedHosp;
+import ie.spectre.game.location.House;
+import ie.spectre.game.location.Graveyard;
 
 /**
  * GameFrame is the main application window.

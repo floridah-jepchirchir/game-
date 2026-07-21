@@ -1,4 +1,9 @@
-package ie.spectre.game;
+package ie.spectre.game.location;
+import ie.spectre.game.Player;
+import ie.spectre.game.KeyHandler;
+import ie.spectre.game.Obstacle;
+import ie.spectre.game.GhostNPC;
+import ie.spectre.game.GameSettings;
 import javax.swing.*;//This import is used to create a GUI window and panel.
 import java.awt.*;//This import is used for drawing graphics.
 import java.awt.event.*;//This import is used to detect keyboard input.
@@ -6,26 +11,13 @@ import java.util.ArrayList;//This import has been used  to store multiple obstac
 import java.io.File;//This import is used to access file system.
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
-/*To help with locating obstacles coordinate
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseMotionAdapter;*/
 
-public class House extends JPanel{
-	
-	//Following are the objects from other classes.
-    Player player1 = new Player(330, 520); // Player 1 (WASD)
-    Player player2 = new Player(350, 520); // Player 2 (Arrow keys)
-
-    KeyHandler keyH = new KeyHandler(); // Handles ALL keyboard input
-
-    ArrayList<Obstacle> obstacles = new ArrayList<>(); // Stores all walls/objects
-    ArrayList<GhostNPC> ghosts = new ArrayList<>(); // Stores all ghosts
-    boolean levelPressed = false;
-
-    int startX, startY, endX, endY;
-    boolean drawing = false; //For drawing obstacles
+public class AbandonedHosp extends LocationHandler {
     
-    private Image background; // House image
+       //For drawing obstacles
+    int startX, startY, endX, endY;
+    boolean drawing = false; 
+    
     private BufferedImage[][] upFrames = new BufferedImage[2][];
     private BufferedImage[][] downFrames = new BufferedImage[2][];
     private BufferedImage[][] leftFrames = new BufferedImage[2][];
@@ -35,13 +27,13 @@ public class House extends JPanel{
     private int[] horizontalDirection = {0, 0};
     private boolean[] facingUp = {false, false};
     
-    public House() { //Constructor
-    	
+    public AbandonedHosp() { //Constructor
     	setPreferredSize(new Dimension(800, 600));//This code sets the screen size.
         setFocusable(true);//This code allows keyboard input.
         addKeyListener(keyH);//This code links KeyHandler.java class to this panel.
+        
         // Mouse position tracker
-        /*addMouseListener(new MouseAdapter() {
+        addMouseListener(new MouseAdapter() {
             @Override
             public void mousePressed(MouseEvent e) {
                 startX = e.getX();
@@ -68,11 +60,11 @@ public class House extends JPanel{
                 drawing = false;
                 repaint();
             }
-        });*/
+        });
         
-        //Following codes are responsible for loading the house image.
+        //Following codes are responsible for loading the hospital image.
         try {
-        	background = new ImageIcon(getClass().getResource("/Maps/house.png")).getImage();;
+        	background = new ImageIcon(getClass().getResource("/Maps/abandonedhosp.png")).getImage();
 	    } catch (Exception e) {
 	        e.printStackTrace();
 	    }
@@ -81,170 +73,196 @@ public class House extends JPanel{
         
         //Set obstacles to add collision effect when players hit objects
         //Surrounding wall obstacles
-        obstacles.add(new Obstacle(0, 0, 20, 599));
-        obstacles.add(new Obstacle(0, 0, 799, 55));
-        obstacles.add(new Obstacle(788, 4, 20, 599));
-        obstacles.add(new Obstacle(0, 587, 800, 13));
-        obstacles.add(new Obstacle(175, 560, 154, 30));
-        obstacles.add(new Obstacle(16, 560, 58, 24));
-        obstacles.add(new Obstacle(62, 561, 13, 30));
-        obstacles.add(new Obstacle(74, 563, 21, 20));
-        obstacles.add(new Obstacle(94, 564, 2, 21));
-        obstacles.add(new Obstacle(19, 231, 123, 2));
-        obstacles.add(new Obstacle(22, 191, 118, 36));
-        obstacles.add(new Obstacle(21, 190, 119, 1));
-        obstacles.add(new Obstacle(203, 190, 129, 2));
-        obstacles.add(new Obstacle(202, 228, 123, 1));
-        obstacles.add(new Obstacle(325, 191, 2, 38));
-        obstacles.add(new Obstacle(199, 230, 124, 3));
-        obstacles.add(new Obstacle(336, 80, 19, 3));
-        obstacles.add(new Obstacle(335, 82, 22, 3));
-        obstacles.add(new Obstacle(504, 56, 27, 12));
-        obstacles.add(new Obstacle(531, 57, 4, 11));
-        obstacles.add(new Obstacle(523, 173, 265, 23));
-        obstacles.add(new Obstacle(522, 434, 265, 15));
-        obstacles.add(new Obstacle(334, 54, 22, 24));
-        obstacles.add(new Obstacle(355, 55, 5, 29));
-        obstacles.add(new Obstacle(524, 127, 10, 41));
-        obstacles.add(new Obstacle(524, 168, 10, 4));
-        obstacles.add(new Obstacle(505, 126, 19, 91));
-        obstacles.add(new Obstacle(489, 216, 34, 77));
-        obstacles.add(new Obstacle(488, 343, 38, 103));
-        obstacles.add(new Obstacle(361, 436, 162, 14));
-        obstacles.add(new Obstacle(323, 381, 40, 69));
-        obstacles.add(new Obstacle(334, 132, 23, 84));
-        obstacles.add(new Obstacle(199, 190, 5, 42));
-        obstacles.add(new Obstacle(323, 188, 30, 143));
-        obstacles.add(new Obstacle(353, 216, 138, 10));
-        obstacles.add(new Obstacle(352, 224, 11, 106));
+        obstacles.add(new Obstacle(0, 0, 800, 1));
+        obstacles.add(new Obstacle(0, 0, 1, 600));
+        obstacles.add(new Obstacle(797, 1, 2, 209));
+        obstacles.add(new Obstacle(608, 211, 191, 3));
+        obstacles.add(new Obstacle(593, 360, 205, 3));
+        obstacles.add(new Obstacle(795, 361, 3, 235));
+        obstacles.add(new Obstacle(1, 596, 795, 3));
+        obstacles.add(new Obstacle(797, 214, 2, 146)); //Exit
         
-        //Living room
-        obstacles.add(new Obstacle(67, 318, 87, 30)); //Television
-        obstacles.add(new Obstacle(59, 348, 100, 24)); //TV stand
-        obstacles.add(new Obstacle(347, 452, 61, 47)); //Fireplace
-        //Bookcase
-        obstacles.add(new Obstacle(227, 236, 97, 76));
-        obstacles.add(new Obstacle(297, 313, 9, 4));
-        obstacles.add(new Obstacle(234, 312,4, 2));
-        obstacles.add(new Obstacle(239, 312, 4, 3));
-        obstacles.add(new Obstacle(232, 312, 4, 4));
-        //Coat hanger
-        obstacles.add(new Obstacle(45, 550, 22, 14));
-        obstacles.add(new Obstacle(54, 476, 3, 70));
-        obstacles.add(new Obstacle(45, 481, 6, 35));
-        //Chair and coffee table
-        obstacles.add(new Obstacle(107, 389, 46, 38));
-        obstacles.add(new Obstacle(153, 390, 6, 35));
-        obstacles.add(new Obstacle(65, 407, 50, 30));
-        obstacles.add(new Obstacle(82, 400, 21, 7));
+        //Waiting space
+        //Chair
+        obstacles.add(new Obstacle(609, 0, 190, 26));
+        obstacles.add(new Obstacle(610, 187, 189, 26));
+        //Saline bag
+        obstacles.add(new Obstacle(594, 148, 2, 14));
+        obstacles.add(new Obstacle(590, 156, 7, 7));
+        obstacles.add(new Obstacle(597, 148, 3, 7));
         
-        obstacles.add(new Obstacle(210, 467, 15, 87));//Plant
+        //Bathroom
+        obstacles.add(new Obstacle(556, 412, 3, 126));//Wall
+        obstacles.add(new Obstacle(777, 362, 20, 26)); //Trash bin
+        //Cubicle partitions
+        obstacles.add(new Obstacle(619, 437, 122, 2));
+        obstacles.add(new Obstacle(608, 537, 125, 1));
+        obstacles.add(new Obstacle(683, 438, 1, 99));
+        obstacles.add(new Obstacle(620, 488, 114, 3));
+        //Sinks
+        obstacles.add(new Obstacle(595, 365, 34, 22));
+        obstacles.add(new Obstacle(765, 576, 34, 20));
+        //Toilets
+        obstacles.add(new Obstacle(627, 456, 24, 11));
+        obstacles.add(new Obstacle(651, 449, 9, 26));
+        obstacles.add(new Obstacle(659, 499, 10, 25));
+        obstacles.add(new Obstacle(636, 506, 23, 12));
+        obstacles.add(new Obstacle(691, 454, 10, 25));
+        obstacles.add(new Obstacle(701, 460, 20, 13));
+        obstacles.add(new Obstacle(692, 500, 9, 28));
+        obstacles.add(new Obstacle(701, 507, 22, 13));
         
-        //Kitchen 
-        obstacles.add(new Obstacle(739, 477, 23, 32)); //Machine washing
-        obstacles.add(new Obstacle(766, 495, 13, 15));//Laundry basket
-        obstacles.add(new Obstacle(642, 451, 24, 58));//Fridge
-        obstacles.add(new Obstacle(692, 552, 18, 30)); //Trash bin
-        //Stove
-        obstacles.add(new Obstacle(575, 452, 43, 24));
-        obstacles.add(new Obstacle(569, 479, 58, 27));
-        //Dining table
-        obstacles.add(new Obstacle(471, 513, 54, 59));
-        obstacles.add(new Obstacle(450, 536, 20, 17));
-        obstacles.add(new Obstacle(527, 534, 19, 18));
-        obstacles.add(new Obstacle(524, 548, 4, 6));
+        //Surgery room
+        obstacles.add(new Obstacle(0, 436, 63, 5)); //Surgery lamp
+        obstacles.add(new Obstacle(237,381, 16, 23)); //Small grey trolley
+        //Surgery bed
+        obstacles.add(new Obstacle(15, 492, 104, 20));
+        obstacles.add(new Obstacle(53, 513, 18, 15));
+        obstacles.add(new Obstacle(43, 524, 37, 8));
+        //Monitor
+        obstacles.add(new Obstacle(314, 342, 21, 66));
+        obstacles.add(new Obstacle(304, 368, 7, 32));
+        obstacles.add(new Obstacle(309, 362, 5, 6));
+        //Big grey trolley
+        obstacles.add(new Obstacle(248, 352, 36, 23));
+        obstacles.add(new Obstacle(247, 373, 29, 10));
+        //Small trolley 2
+        obstacles.add(new Obstacle(251, 407, 18, 12));
+        obstacles.add(new Obstacle(256, 420, 6, 5));
+        obstacles.add(new Obstacle(262, 400, 15, 12));
+        //Wall
+        obstacles.add(new Obstacle(60, 336, 298, 4));
+        obstacles.add(new Obstacle(358, 337, 1, 179));
+        //Medical Equipment
+        obstacles.add(new Obstacle(227, 507, 11, 70));
+        obstacles.add(new Obstacle(237, 512, 11, 72));
+        obstacles.add(new Obstacle(247,522, 7, 45));
+        obstacles.add(new Obstacle(255, 527, 12, 17));
+        obstacles.add(new Obstacle(227, 578, 9, 7));
+        //Syringe
+        obstacles.add(new Obstacle(99, 535, 8, 8));
+        obstacles.add(new Obstacle(105, 529, 6, 6));
+        obstacles.add(new Obstacle(111, 527, 4, 5));
         
-        //Bathroom 1
-        obstacles.add(new Obstacle(359, 225, 130, 68)); //Wall
-        obstacles.add(new Obstacle(363, 295, 32, 2)); //Remaining sink
-        obstacles.add(new Obstacle(415, 343, 28, 29)); //Laundry basket
-        //Toilet
-        obstacles.add(new Obstacle(447, 404, 41, 20));
-        obstacles.add(new Obstacle(473, 388, 14, 46));
+        //Reception
+        obstacles.add(new Obstacle(417, 10, 30, 19)); //Chair
+        //Counter
+        obstacles.add(new Obstacle(347, 0, 53, 28));
+        obstacles.add(new Obstacle(361, 29, 48, 22));
+        obstacles.add(new Obstacle(375, 53, 122, 15));
+        obstacles.add(new Obstacle(389, 68, 86, 12));
+        obstacles.add(new Obstacle(410, 79, 55, 7));
+        obstacles.add(new Obstacle(478, 0, 31, 52));
+        obstacles.add(new Obstacle(509, 1, 18, 13));
+        obstacles.add(new Obstacle(510, 14, 13, 13));
+        obstacles.add(new Obstacle(509, 44, 4, 2));
+        obstacles.add(new Obstacle(511, 34, 4, 7));
+        obstacles.add(new Obstacle(510, 27, 9, 7));
         
-        //Bedroom 1
-        obstacles.add(new Obstacle(524, 196, 261, 73)); //Wall
-        obstacles.add(new Obstacle(720, 270, 53, 27)); //Vanity desk
-        //Chair and table
-        obstacles.add(new Obstacle(739, 375, 40, 57));
-        obstacles.add(new Obstacle(735, 384, 3, 21));
-        //Workspace
-        obstacles.add(new Obstacle(545, 400, 58, 32));
-        obstacles.add(new Obstacle(549, 376, 55, 59));
-        obstacles.add(new Obstacle(551, 357, 13, 19));
+        //Bed space
+        //Middle beds
+        obstacles.add(new Obstacle(143, 103, 21, 91));
+        obstacles.add(new Obstacle(165, 124, 18, 49));
+        obstacles.add(new Obstacle(183, 124, 12, 39));
+        obstacles.add(new Obstacle(163, 172, 8, 19));
+        obstacles.add(new Obstacle(131, 124, 41, 65));
+        obstacles.add(new Obstacle(114, 143, 20, 17));
+        obstacles.add(new Obstacle(145, 93, 19, 9));
+        obstacles.add(new Obstacle(195, 133, 8,4));
+        obstacles.add(new Obstacle(123, 161, 8, 7));
+        obstacles.add(new Obstacle(155, 192, 8, 8));
+        obstacles.add(new Obstacle(123, 131, 6, 10));       
+        //Upper right bed
+        obstacles.add(new Obstacle(231, 2, 39, 56));
+        obstacles.add(new Obstacle(272, 23, 38, 25));
+        obstacles.add(new Obstacle(220, 29, 9, 7));
+        obstacles.add(new Obstacle(262, 53, 9, 8));
+        obstacles.add(new Obstacle(271, 48, 6, 8));
+        //Lower left bed
+        obstacles.add(new Obstacle(22, 200, 17, 38));
+        obstacles.add(new Obstacle(27, 232, 70, 10));
+        obstacles.add(new Obstacle(39, 198, 22, 31));
+        obstacles.add(new Obstacle(36, 187, 7, 13));
+        obstacles.add(new Obstacle(61, 205, 18, 27));
+        obstacles.add(new Obstacle(72, 200, 7, 30));
+        obstacles.add(new Obstacle(63, 240, 32, 12));
+        obstacles.add(new Obstacle(76, 252, 18, 5));
+        obstacles.add(new Obstacle(94, 246, 5, 4));
+        obstacles.add(new Obstacle(35, 243, 23, 2));
+        //Upper left bed
+        obstacles.add(new Obstacle(1, 19, 34, 70));
+        obstacles.add(new Obstacle(35, 38, 15, 50));
+        obstacles.add(new Obstacle(50, 48, 3, 36));
+        obstacles.add(new Obstacle(52, 68, 10, 13));
+        obstacles.add(new Obstacle(52, 51, 6, 13));
+        obstacles.add(new Obstacle(58, 56, 5, 4));
         
-        //Bedroom 2
-        obstacles.add(new Obstacle(19, 15, 314, 67)); //Wall
-        obstacles.add(new Obstacle(19, 133, 60, 52)); //Workspace
-        //Bed
-        obstacles.add(new Obstacle(108, 80, 79, 31)); 
-        obstacles.add(new Obstacle(102, 89, 3, 29));
-        obstacles.add(new Obstacle(184, 104, 4, 14));
-        //Cot
-        obstacles.add(new Obstacle(264, 133, 71, 56));
-        obstacles.add(new Obstacle(255, 148, 75, 41));
-        
-        //Bathroom 2
-        obstacles.add(new Obstacle(357, 54, 90, 24)); //Bathtub
-        obstacles.add(new Obstacle(435, 111, 17, 27)); // Laundry basket
-        //Toilet
-        obstacles.add(new Obstacle(457, 190, 46, 22));
-        obstacles.add(new Obstacle(475, 162, 26, 53));
-        obstacles.add(new Obstacle(463, 187, 12, 2));
-        //Sink
-        obstacles.add(new Obstacle(362, 173, 49, 40));
-        obstacles.add(new Obstacle(385, 146, 23, 65));
-        
-        //Bedroom 3
-        obstacles.add(new Obstacle(533, 52, 254, 10)); //Wall
-        obstacles.add(new Obstacle(593, 59, 26, 9)); //Vanity desk
-        obstacles.add(new Obstacle(631, 103, 28, 26)); //Pet bed
-        //Bed
-        obstacles.add(new Obstacle(641, 61, 78, 31));
-        obstacles.add(new Obstacle(628, 72, 89, 20));
-        //Closet
-        obstacles.add(new Obstacle(734, 18, 4, 48));
-        obstacles.add(new Obstacle(759, 15, 6, 52));
-        //Workspace
-        obstacles.add(new Obstacle(735, 114, 52, 62));
-        obstacles.add(new Obstacle(728, 123, 60, 49));
-        
-  
-        for (int i = 0; i < GameSettings.ghostEnemies; i++) {
-    GhostNPC g = new GhostNPC(
-        (int)(Math.random() * 700),
-        (int)(Math.random() * 500)
-    );
-    g.loadImages();
-    g.speed = GameSettings.ghostSpeed;
-    ghosts.add(g);
-}
-        //Game looping
-        //Run code continuously
-        new Thread(() -> {
-            while (true) { 
-                updateGame();
-                repaint();
-                try {
-                    Thread.sleep(25);
-                } catch ( InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
-        }).start();
+        //Hallways
+        //Wheelchair 1
+        obstacles.add(new Obstacle(711, 248, 8, 55));
+        obstacles.add(new Obstacle(718, 251, 29, 62));
+        obstacles.add(new Obstacle(733, 245, 15, 64));
+        obstacles.add(new Obstacle(747, 260, 12, 45));
+        obstacles.add(new Obstacle(757, 280, 6, 25));
+        obstacles.add(new Obstacle(747, 306, 9, 2));
+        //Wheelchair 2
+        obstacles.add(new Obstacle(373, 161, 21, 61));
+        obstacles.add(new Obstacle(359, 168, 13, 52));
+        obstacles.add(new Obstacle(351, 188, 7, 30));
+        obstacles.add(new Obstacle(394, 176, 9, 36));
+        obstacles.add(new Obstacle(403, 178, 5, 26));
+        obstacles.add(new Obstacle(375, 156, 6, 4));
+        obstacles.add(new Obstacle(394, 157, 9, 6));
+        //IV stands
+        obstacles.add(new Obstacle(467, 264, 26, 5));
+        obstacles.add(new Obstacle(477, 259, 21, 3));
+        obstacles.add(new Obstacle(481, 263, 18, 12));
+        obstacles.add(new Obstacle(483, 276, 17, 4));
+        obstacles.add(new Obstacle(484, 279, 15, 13));
+        obstacles.add(new Obstacle(488, 292, 11, 3));
+        obstacles.add(new Obstacle(490, 295, 10, 5));
+        obstacles.add(new Obstacle(492, 301, 12, 3));
+        obstacles.add(new Obstacle(493, 305, 11, 3));
+        obstacles.add(new Obstacle(495, 310, 12, 3));
+        obstacles.add(new Obstacle(495, 313, 13, 6));
+        obstacles.add(new Obstacle(497, 320, 11, 2));
+        obstacles.add(new Obstacle(499, 323, 11, 5));
+        obstacles.add(new Obstacle(499, 328, 14, 5));
+        obstacles.add(new Obstacle(503, 333, 13, 8));
+        obstacles.add(new Obstacle(504, 342, 12, 5));
+        obstacles.add(new Obstacle(505, 348, 13, 3));
+        obstacles.add(new Obstacle(507, 352, 12, 1));
+        obstacles.add(new Obstacle(507, 354, 15, 4));
+        obstacles.add(new Obstacle(495, 360, 12, 1));
+        obstacles.add(new Obstacle(499, 354, 8, 3));
+        //Walker
+        obstacles.add(new Obstacle(363, 405, 15, 49));
+        obstacles.add(new Obstacle(378, 416, 13, 6));
+        obstacles.add(new Obstacle(391, 406, 15, 46));
+        obstacles.add(new Obstacle(387, 424, 3, 33));
+        //Monitor
+        obstacles.add(new Obstacle(499, 532, 20, 53));
+        obstacles.add(new Obstacle(489, 548, 10, 12));
+        obstacles.add(new Obstacle(484, 554, 6, 6));
+        obstacles.add(new Obstacle(493, 560, 4, 28));
+        obstacles.add(new Obstacle(499, 583, 19, 13));
+        spawnGhosts();
+        startGameLoop();
+
     }
+    
     
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
-
+        
+        //Extra polish
         Graphics2D g2 = (Graphics2D) g;
         g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION,
                             RenderingHints.VALUE_INTERPOLATION_BILINEAR);
 
         g2.drawImage(background, 0, 0, this);
         
-        /*
         // draw existing obstacles
         g.setColor(Color.RED);
         for (Obstacle o : obstacles) {
@@ -255,7 +273,7 @@ public class House extends JPanel{
         if (drawing) {
             g.setColor(Color.YELLOW);
             g.drawRect(startX, startY, endX - startX, endY - startY);
-        }*/
+        }
         
         //Player 1 drawing
         if(keyH.player1Ghost) {
@@ -267,6 +285,7 @@ public class House extends JPanel{
         drawPlayerLabel(g2, player1, GameSettings.getPlayerCharacterLabel(1));
         
         //Player 2 drawing
+        //Player 1 drawing
         if(keyH.player2Ghost) {
         	g.setColor(Color.RED); // Red coloured as Ghost
         } else {
@@ -286,9 +305,9 @@ public class House extends JPanel{
         }
     }
 
-
     //Method to update game logic
-    public void updateGame(){
+       @Override
+      protected void updateGame() {
         //Moving player using keyHandler input
         movePlayer(player1, keyH.p1Up, keyH.p1Down, keyH.p1Left, keyH.p1Right);
         movePlayer(player2, keyH.p2Up, keyH.p2Down, keyH.p2Left, keyH.p2Right);
@@ -302,8 +321,7 @@ public class House extends JPanel{
             keyH.player2Ghost = true;
             System.out.println("Player 2 converted into ghost!");
         }
-        
-        for (GhostNPC ghost : ghosts) { // Ghost AI (chase nearest player)
+        for (GhostNPC ghost : ghosts) {  // Ghost AI (chase nearest player)
 
             double dist1 = Math.hypot(player1.x - ghost.x, player1.y - ghost.y);
             double dist2 = Math.hypot(player2.x - ghost.x, player2.y - ghost.y);
@@ -327,47 +345,6 @@ public class House extends JPanel{
 
     }
     
-    //Method to move player (including collision)
-    public void movePlayer(Player p, boolean up, boolean down, boolean left, boolean right) {
-    	 int nextX = p.x;
-         int nextY = p.y;
-         //Following are the codes for movement logic.
-         if(up) nextY -= p.speed;
-         if(down) nextY += p.speed;
-         if(left) nextX -= p.speed;
-         if(right) nextX += p.speed;
-         
-         //Check future collision
-         Rectangle future = new Rectangle(nextX, nextY, 20,20);
-         boolean collision = false;
-         // Following codes make the player move only if no collision happened.
-         for(Obstacle o : obstacles){
-             if(future.intersects(o.hitbox)){
-                 collision = true;
-                 break;
-             }
-         }
-
-         if(!collision){
-             p.x = nextX;
-             p.y = nextY;
-         }
-
-    }
-    
-    public void resetGhosts() {
-    ghosts.clear();
-
-    for (int i = 0; i < GameSettings.ghostEnemies; i++) {
-        GhostNPC g = new GhostNPC(
-            (int)(Math.random() * 700),
-            (int)(Math.random() * 500)
-        );
-        g.loadImages();
-        g.speed = GameSettings.ghostSpeed;
-        ghosts.add(g);
-    }
-}
 
     private void loadSelectedCharacterSprites() {
         upFrames[0] = loadCharacterFrames(GameSettings.getUpFramePaths(GameSettings.player1Character));
@@ -380,8 +357,7 @@ public class House extends JPanel{
         leftFrames[1] = loadCharacterFrames(GameSettings.getLeftFramePaths(GameSettings.player2Character));
         rightFrames[1] = loadCharacterFrames(GameSettings.getRightFramePaths(GameSettings.player2Character));
     }
-
-    private BufferedImage[] loadCharacterFrames(String[] paths) {
+          private BufferedImage[] loadCharacterFrames(String[] paths) {
         BufferedImage[] frames = new BufferedImage[paths.length];
         for (int i = 0; i < paths.length; i++) {
             try {
@@ -395,7 +371,6 @@ public class House extends JPanel{
 
     private void updatePlayerAnimation(int playerIndex, boolean up, boolean down, boolean left, boolean right) {
         boolean moving = up || down || left || right;
-
         if (up && !down) {
             facingUp[playerIndex] = true;
             horizontalDirection[playerIndex] = 0;
@@ -457,8 +432,5 @@ public class House extends JPanel{
         g2.fillRoundRect(labelX, labelY - metrics.getAscent(), backgroundWidth, metrics.getHeight(), 8, 8);
         g2.setColor(Color.WHITE);
         g2.drawString(label, labelX + 4, labelY);
-    
-    
     }
-
-}
+}  

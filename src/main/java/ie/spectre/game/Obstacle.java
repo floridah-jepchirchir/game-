@@ -2,7 +2,7 @@ package ie.spectre.game;
 import java.awt.Rectangle;
 //This class represents anything the player cannot walk through i.e. walls, graves, trees,etc.
 public class Obstacle {
-    Rectangle hitbox;// This is a rectangle used for collision detection.
+   public Rectangle hitbox;// This is a rectangle used for collision detection.
 	public int x;
 	public int y;
 	public int width;

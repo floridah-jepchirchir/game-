@@ -1,4 +1,9 @@
-package ie.spectre.game;
+package ie.spectre.game.location;
+import ie.spectre.game.Player;
+import ie.spectre.game.KeyHandler;
+import ie.spectre.game.Obstacle;
+import ie.spectre.game.GhostNPC;
+import ie.spectre.game.GameSettings;
 import javax.swing.*;//This import is used to create a GUI window and panel.
 import java.awt.*;//This import is used for drawing graphics.
 import java.awt.event.*;//This import is used to detect keyboard input.
@@ -9,22 +14,12 @@ import java.awt.Image;//This import has been used to store and draw images.
 import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 
-public class Graveyard extends JPanel{
+public class Graveyard extends LocationHandler{
 	
-    //Following are the objects from other classes.
-    Player player1 = new Player(330, 520); // Player 1 (WASD)
-    Player player2 = new Player(350, 520); // Player 2 (Arrow keys)
-
-    KeyHandler keyH = new KeyHandler(); // Handles ALL keyboard input
-
-    ArrayList<Obstacle> obstacles = new ArrayList<>(); // Stores all walls/objects
-    ArrayList<GhostNPC> ghosts = new ArrayList<>(); // Stores all ghosts
-    boolean levelPressed = false;
     
     int startX, startY, endX, endY;
     boolean drawing = false; //For drawing obstacles
 
-    Image background; // Graveyard image
     BufferedImage[][] upFrames = new BufferedImage[2][];
     BufferedImage[][] downFrames = new BufferedImage[2][];
     BufferedImage[][] leftFrames = new BufferedImage[2][];
@@ -161,32 +156,12 @@ public class Graveyard extends JPanel{
         obstacles.add(new Obstacle( 710, 243, 16, 11));
         obstacles.add(new Obstacle(718, 149, 22, 30));
         obstacles.add(new Obstacle(710, 147, 32, 30));
-
-        for (int i = 0; i < GameSettings.ghostEnemies; i++) { // Create ghosts based on difficulty
-        	GhostNPC g = new GhostNPC(
-        	        (int)(Math.random() * 700),
-        	        (int)(Math.random() * 500)
-        	    );
-            g.loadImages();
-        	    g.speed = GameSettings.ghostSpeed; // APPLY SPEED
-
-        	    ghosts.add(g);
-        }
-        
-        new Thread(() -> {
-            while (true) {
-                updateGame();//This code updates the logic.
-                repaint();//This code redraws the screen.
-                try {
-                    Thread.sleep(25);//25 FPS
-                } catch (InterruptedException e) {
-                    e.printStackTrace();
-                }
-            }
-        }).start();
+                spawnGhosts();
+                startGameLoop();
     }
     //Following is the method to update the game logic.
-    public void updateGame() {
+        @Override
+    protected void updateGame() {
         //Following codes are responsible for moving the player using KeyHandler input.
         movePlayer(player1, keyH.p1Up, keyH.p1Down, keyH.p1Left, keyH.p1Right);
         movePlayer(player2, keyH.p2Up, keyH.p2Down, keyH.p2Left, keyH.p2Right);
@@ -233,35 +208,9 @@ public class Graveyard extends JPanel{
         }
         
     }
-    //Following is the method to move player and also includes collision with obstacles.
-    public void movePlayer(Player p, boolean up, boolean down, boolean left, boolean right) {
-        int nextX = p.x;
-        int nextY = p.y;
-        //Following are the codes for movement logic.
-        if(up) nextY -= p.speed;
-        if(down) nextY += p.speed;
-        if(left) nextX -= p.speed;
-        if(right) nextX += p.speed;
-
-        //Following are the codes to check future position of collision.
-        Rectangle future = new Rectangle(nextX, nextY, 20,20);
-        boolean collision = false;
-        //Following codes check for collision with every obstacle.
-        for(Obstacle o : obstacles){
-            if(future.intersects(o.hitbox)){
-                collision = true;
-                break;
-            }
-        }
-        // Following codes make the player  move only if no collision happened.
-        if(!collision){
-            p.x = nextX;
-            p.y = nextY;
-        }
-    }
-    //Following codes are responsible for drawing everything.
+     //Following codes are responsible for drawing everything.
     @Override
-    protected void paintComponent (Graphics g) {
+    protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g;
         g.drawImage(background, 0, 0, 800, 600, null);//This code draws background image.
@@ -285,8 +234,8 @@ public class Graveyard extends JPanel{
         
         for (GhostNPC ghost : ghosts) { // Draw ghost
         	if (ghost.currentFrames != null && ghost.currentFrames[ghost.frameIndex] != null) {
-                g.drawImage(ghost.currentFrames[ghost.frameIndex], // Current animation frame
-                    ghost.x,ghost.y,40,60,null);// Draws animated ghost image at ghost position
+                g.drawImage(ghost.currentFrames[ghost.frameIndex],
+                    ghost.x,ghost.y,40,60,null);
             } else {
                 g.setColor(Color.WHITE);
                 g.fillOval(ghost.x, ghost.y, 20, 20);
@@ -296,30 +245,15 @@ public class Graveyard extends JPanel{
         drawFog(g2);
     }
 
- /*       drawFog(g2);//This code draws the fog of war.
-        
-        // draw existing obstacles
-        g.setColor(Color.RED);
-        for (Obstacle o : obstacles) {
-            g.drawRect(o.x, o.y, o.width, o.height);
-        }
-
-        // draw preview while dragging
-        if (drawing) {
-            g.setColor(Color.YELLOW);
-            g.drawRect(startX, startY, endX - startX, endY - startY);
-        }*/  
-
     //Following is a method of fog of war system.
     public void drawFog(Graphics2D g2){
         float[] dist = {0.0f, 1.0f};
 
         Color[] colors = {
-                new Color(0,0,0,0),   // Fully visible center
-                new Color(0,0,0,100)  // Dark edges
+                new Color(0,0,0,0),
+                new Color(0,0,0,100)
         };
 
-        // Following codes make sure that fog centered between both players
         int centerX = (player1.x + player2.x) / 2;
         int centerY = (player1.y + player2.y) / 2;
 
@@ -331,22 +265,7 @@ public class Graveyard extends JPanel{
         );
 
         g2.setPaint(fog);
-        // Following code Covers entire screen with darkness
         g2.fillRect(0, 0, getWidth(), getHeight());
-    }
-    
-    public void resetGhosts() { // Method to update difficulty
-        ghosts.clear();
-
-        for (int i = 0; i < GameSettings.ghostEnemies; i++) {
-            GhostNPC g = new GhostNPC(
-                (int)(Math.random() * 700), 
-                (int)(Math.random() * 500)
-            );
-            g.loadImages();
-            g.speed = GameSettings.ghostSpeed;
-            ghosts.add(g);
-        }
     }
 
     private void loadSelectedCharacterSprites() {
@@ -438,7 +357,4 @@ public class Graveyard extends JPanel{
         g2.setColor(Color.WHITE);
         g2.drawString(label, labelX + 4, labelY);
     }
-    
-    
 }
-

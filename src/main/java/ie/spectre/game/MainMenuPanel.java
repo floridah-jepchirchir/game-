@@ -133,17 +133,16 @@ private void initButtons() {
         // Switch from GIF to static background when difficulty is selected
         useGifBackground = false;
 
-        if (difficulty.equals(Gamesettings.MEDIUM)) {
+                  if (difficulty.equals(GameSettings.MEDIUM)) {
             // Medium difficulty - Hospital background
             imagePath = "/menu_images/hospital.png";
-        } else if (difficulty.equals(Gamesettings.HARD)) {
+        } else if (difficulty.equals(GameSettings.HARD)) {
             // Hard difficulty - Graveyard background
             imagePath = "/menu_images/graveyard.png";
         } else {
             // Easy difficulty (default) - Abandoned House background
             imagePath = "/menu_images/abandoned_house.png";
-        }
-
+        } 
         try {
             // Load image from the menu_images folder
             backgroundImage = new ImageIcon(getClass().getResource(imagePath)).getImage();

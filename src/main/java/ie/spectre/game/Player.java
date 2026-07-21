@@ -2,9 +2,9 @@ package ie.spectre.game;
 
 public class Player { // Player controlled by the user
     
-	int x; // Horizontal position of the player on the screen
-    int y; // Vertical position of the player on the screen
-    int speed = 4; // Speed at which the player moves
+	 public int x; // Horizontal position of the player on the screen
+     public int y; // Vertical position of the player on the screen
+     public int speed = 4; // Speed at which the player moves
 
     public Player(int startX, int startY) { // Constructor that sets the initial position of the player
         x = startX; // Starting X position of the player

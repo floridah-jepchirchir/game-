@@ -3,17 +3,16 @@ import java.awt.image.BufferedImage;
 import javax.imageio.ImageIO;
 
 public class GhostNPC { // Ghost NPC that will chase the player
-	
-    int x; // Current horizontal position of the ghost on the screen
-    int y; // Current vertical position of the ghost on the screen
-    int speed = 2; // Speed of the ghost
+    public int x;
+    public int y;
+    public int speed = 2;
     
-    BufferedImage[] frontFrames; // moving down
-    BufferedImage[] backFrames;  // moving up
-    BufferedImage[] currentFrames;   // Active animation frames
+    BufferedImage[] frontFrames;
+    BufferedImage[] backFrames;
+    public BufferedImage[] currentFrames;
     
-    int frameIndex = 0;       // Current frame
-    int frameCounter = 0;     // Controls speed of animation
+    public int frameIndex = 0;
+    int frameCounter = 0;
     
     int floatOffset = 0; // Controls how much the ghost moves up/down (floating effect)
     int floatDirection = 1; // Direction of floating (1 = down and -1 = up)
